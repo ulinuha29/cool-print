@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOL PRINT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-deep"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="liquid-glass top-nav">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93" stroke="#00CFFB" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3.2" fill="#091626" stroke="#FFFFFF" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1><span class="t-white">COOL</span> <span class="t-cyan">PRINT</span></h1>
+          <p>Auto Printer Cooldown • Hitung Per Lembar</p>
+        </div>
+      </div>
+      <div id="global-badge" class="live-badge badge-ready">
+        <span class="dot"></span>
+        <span id="global-badge-text">PRINTER SIAGA</span>
+      </div>
+    </header>
+
+    <main class="cards-grid" id="cards-container"></main>
+
+    <section class="liquid-glass log-card">
+      <div class="log-header">
+        <span class="log-title">LOG AKTIVITAS SPOOLER</span>
+        <span id="log-count" class="log-meta">0 baris</span>
+      </div>
+      <div id="log-well" class="log-well" role="log" aria-live="polite"></div>
+    </section>
+
+    <footer class="liquid-glass bottom-tab-bar">
+      <div class="tab-actions">
+        <button id="btn-refresh" class="glass-pill-btn" type="button">Refresh Printer</button>
+        <button id="btn-copy-log" class="glass-pill-btn" type="button">Salin Log</button>
+        <button id="btn-clear-log" class="glass-pill-btn" type="button">Bersihkan Log</button>
+      </div>
+      <div class="tab-divider"></div>
+      <div class="tab-caption">Per Lembar • Alarm Kertas</div>
+    </footer>
+  </div>
+
+  <div id="close-modal" class="modal-backdrop hidden">
+    <div class="liquid-glass modal-card">
+      <h2>Printer Masih Dijeda</h2>
+      <p>Masih ada printer atau antrean yang berstatus <strong>PAUSED</strong>. Lanjutkan (Resume) semuanya sebelum menutup COOL PRINT?</p>
+      <div class="modal-actions">
+        <button id="btn-modal-resume-exit" class="glass-pill-btn btn-coral" type="button">Resume Semua &amp; Keluar</button>
+        <button id="btn-modal-force-exit" class="glass-pill-btn" type="button">Keluar Tanpa Resume</button>
+        <button id="btn-modal-cancel" class="glass-pill-btn" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
